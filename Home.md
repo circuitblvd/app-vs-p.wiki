@@ -10,6 +10,6 @@ We run our video streaming server app on top of the system we built as described
 ## Installing and launching video servers
 First, clone the app-vs-p Docker source files and build the container image. 
 `
-**cbuser@pm111:~/github$** git clone \         https://github.com/circuitblvd/app-vs-p.git
-**cbuser@pm111:~/github/app-vs-p$** docker build -t app-vs-p .
+cbuser@pm111:~/github$ git clone https://github.com/circuitblvd/app-vs-p.git
+cbuser@pm111:~/github/app-vs-p$ docker build -t app-vs-p .
 `
