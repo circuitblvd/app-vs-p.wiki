@@ -98,29 +98,20 @@ Regarding video.js framework, we particularly use videojs-playlist-ui as shown i
 
 Using NVMe-oF TCP protocol, the app-vs-p/run script first discovers and connects to the given ftl_bdev which is specified by Docker parameters TP, TIP, TPORT, TNQN, and SN. Then the ext4 file system is made on the connected /dev/nvme?n1 kernel block device. By correctly using source video directory under /tmp/mm/mp4-$IDX, all the video files and thumbnails are copied onto the file system. Finally, nginx directory and files are tweaked to serve the particular Docker image. Our github repo includes app-vs-p/logs directory where log files from this run script can be found.
 
-##Assumptions and limitations
-NVMe-oF TCP connections are not cleaned up automatically on Docker exits. You need to disconnect the connections manually with nvme-cli commands.
+## Assumptions and limitations
+* NVMe-oF TCP connections are not cleaned up automatically on Docker exits. You need to disconnect the connections manually with nvme-cli commands.
+* The video files in the example are mostly downloaded from here. They seem to be freely used but you would want to double check for commercial use. Video directory and file names should be matched with app-vs-p Docker codes.
+* Only HTML5 streaming compatible mp4 format video files are supported.
+* Some video.js code versions are not the latest and some of them don't seem to be supported anymore. However, the codes are working at the time of this writing.
+* We believe all the source codes including video.js are Apache license. But if one wants to use the source codes for commercial products, they should check the license issues themselves. CircuitBlvd., Inc. is not responsible for inappropriate 3rd party license usages.
 
-The video files in the example are mostly downloaded from here. They seem to be freely used but you would want to double check for commercial use. Video directory and file names should be matched with app-vs-p Docker codes.
+## Software versions
+* Linux OS: Ubuntu 18.10 Desktop for the physical machine, the qemu virtual machine, and the Docker containers
+* Linux kernel: 5.0.5 version
+* SPDK: v19.01-642-g130a5f772 (/w two cherry picks)
+* nginx: 1.12.2
+* nginx-rtmp-module: v1.1.7.10-97-ga5ac72c
+* video.js: 7.4.1, videojs-playlist: 4.3.1, videojs-playlist-ui: 3.5.2, videojs-mux: 2.5.0
 
-Only HTML5 streaming compatible mp4 format video files are supported.
-
-Some video.js code versions are not the latest and some of them don't seem to be supported anymore. However, the codes are working at the time of this writing.
-
-We believe all the source codes including video.js are Apache license. But if one wants to use the source codes for commercial products, they should check the license issues themselves. CircuitBlvd., Inc. is not responsible for inappropriate 3rd party license usages.
-
-##Software versions
-Linux OS: Ubuntu 18.10 Desktop for the physical machine, the qemu virtual machine, and the Docker containers
-
-Linux kernel: 5.0.5 version
-
-SPDK: v19.01-642-g130a5f772 (/w two cherry picks)
-
-nginx: 1.12.2
-
-nginx-rtmp-module: v1.1.7.10-97-ga5ac72c
-
-video.js: 7.4.1, videojs-playlist: 4.3.1, videojs-playlist-ui: 3.5.2, videojs-mux: 2.5.0
-
-##Questions?
+## Questions?
 Contact info@circuitblvd.com for additional information.
