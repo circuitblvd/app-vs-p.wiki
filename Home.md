@@ -89,7 +89,7 @@ Done!
 
 ![Fig 2. Four web video players streaming from ftl_bdevs](https://github.com/circuitblvd/wiki-images/blob/master/app2.PNG  "Fig 2. Four web video players streaming from ftl_bdevs")
 
-##Under the hood of our video server
+## Under the hood of our video server
 Our video streaming server is based on nginx web server and RTMP streaming module. We also implement HTML5 video player to be served off the nginx web server. The video player is based on video.js javascript framework.
 
 Your downloaded app-vs-p/Dockerfile shows that the image is based on ubuntu:18.10 base image. All the required tools such as nvme-cli are installed before nginx, nginx-rtmp-module, and video.js components are installed. Docker image's local file system directories are created and required files are copied onto them. The nginx.conf file configures which file types are served off which web ports. We give 8080 and 1935 as basic HTML and RTMP service ports. But the run script of each Docker image changes these values based on their given $IDX value. The index.html file is the front of the web player which references necessary CSS files and video.js files.
