@@ -12,3 +12,7 @@ We run our video streaming server app on top of the system we built as described
 First, clone the app-vs-p Docker source files and build the container image.
 
 <div style="background-color: lightgray; color: black; padding: 5px; margin: 5px; font-size: medium;"><strong>cbuser@pm111:~/github$</strong> git clone https://github.com/circuitblvd/app-vs-p.git<br /> <strong>cbuser@pm111:~/github/app-vs-p$</strong> <span data-offset-key="f9skq-2-2">docker build -t app-vs-p .</span></div>
+
+```cpp
+DB::Open(const DBOptions& db_options, const std::string& name, const std::vector<ColumnFamilyDescriptor>& column_families, std::vector<ColumnFamilyHandle*>* handles, DB** dbptr);
+```
