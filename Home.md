@@ -6,18 +6,13 @@ We describe how applications run on SPDK OCSSD by typically partitioning the sin
 We run our video streaming server app on top of the system we built as described in the previous tech notes. We chose to run video servers on top of NVMe-oF TCP connections where each OCSSD ftl_bdev is exposed as a kernel block device. Video servers run inside Docker containers on the same physical machine as OCSSD qemu-nvme VM runs. Each video server exposes IP address/port pairs for RTMP compatible video players or HTML5 web browsers to stream videos.
 
 ![Fig 1. System Overview](https://github.com/circuitblvd/wiki-images/blob/master/app1.PNG)
-[[https://github.com/circuitblvd/wiki-images/blob/master/app2.PNG|alt=octocat]]
 
 ## Installing and launching video servers
 First, clone the app-vs-p Docker source files and build the container image.
-
-<div style="background-color: lightgray; color: black; padding: 5px; margin: 5px; font-size: medium;"><strong>cbuser@pm111:~/github$</strong> git clone https://github.com/circuitblvd/app-vs-p.git<br /> <strong>cbuser@pm111:~/github/app-vs-p$</strong> <span data-offset-key="f9skq-2-2">docker build -t app-vs-p .</span></div>
 
 ```bash
 cbuser@pm111:~/github$ git clone https://github.com/circuitblvd/app-vs-p.git
 cbuser@pm111:~/github/app-vs-p$ docker build -t app-vs-p .
 ```
 
-```cpp
-DB::Open(const DBOptions& db_options, const std::string& name, const std::vector<ColumnFamilyDescriptor>& column_families, std::vector<ColumnFamilyHandle*>* handles, DB** dbptr);
-```
+![Fig 2. Four web video players streaming from ftl_bdevs]([https://github.com/circuitblvd/wiki-images/blob/master/app2.PNG|alt=octocat])
