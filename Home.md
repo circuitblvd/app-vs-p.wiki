@@ -11,7 +11,7 @@ We run our video streaming server app on top of the system we built as described
 First, clone the app-vs-p Docker source files and build the container image.
 
 ```bash
-cbuser@pm111:~/github$ git clone https://github.com/circuitblvd/app-vs-p.git
+**cbuser@pm111:~/github$** git clone https://github.com/circuitblvd/app-vs-p.git
 cbuser@pm111:~/github/app-vs-p$ docker build -t app-vs-p .
 ```
 Second, set up the OCSSD qemu-nvme and NVMe-oF TCP environment that we posted in the previous tech notes. Third, make video file directories under /tmp/ directory of the physical server. Populate video files as well as their thumbnails and make the catalog consistent with javascript advanced-$IDX.js files under the Docker source file directory app-vs-p/js-work/. For example, /tmp/mm/mp4-5 should match with app-vs-p/js-work/advanced-5.js. $IDX is a Docker run command parameter we explain in the fourth paragraph. If you have different video catalogs, then you need to edit advanced-$IDX.js to make it match with your video catalogs. You also need to rebuild your Docker image. You can see example video catalogs in the listing below. 
