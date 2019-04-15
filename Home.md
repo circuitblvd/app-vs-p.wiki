@@ -6,7 +6,7 @@ We describe how applications run on SPDK OCSSD by typically partitioning the sin
 
 ## Video streaming server off OCSSD ftl_bdev
 <p align="justify">
-We run our video streaming server app on top of the system we built as described in the previous tech [notes](https://www.circuitblvd.com/post/qemu-for-spdk-ocssd-and-nvme-of). We chose to run video servers on top of NVMe-oF TCP connections where each OCSSD ftl_bdev is exposed as a kernel block device. Video servers run inside Docker containers on the same physical machine as OCSSD qemu-nvme VM runs. Each video server exposes IP address/port pairs for RTMP compatible video players or HTML5 web browsers to stream videos.
+We run our video streaming server app on top of the system we built as described in the previous tech <a href="https://www.circuitblvd.com/post/qemu-for-spdk-ocssd-and-nvme-of">notes</a>. We chose to run video servers on top of NVMe-oF TCP connections where each OCSSD ftl_bdev is exposed as a kernel block device. Video servers run inside Docker containers on the same physical machine as OCSSD qemu-nvme VM runs. Each video server exposes IP address/port pairs for RTMP compatible video players or HTML5 web browsers to stream videos.
 </p>
 <!--
 ![Fig 1. System Overview](https://github.com/circuitblvd/wiki-images/blob/master/app1.PNG "Fig 1. System Overview")
@@ -19,7 +19,7 @@ We run our video streaming server app on top of the system we built as described
 ## Installing and launching video servers
 <p align="justify">
 First, clone the app-vs-p Docker source files and build the container image.
-</>
+</p>
 
 ```bash
 cbuser@pm111:~/github$ git clone https://github.com/circuitblvd/app-vs-p.git
@@ -35,6 +35,7 @@ mp4-5
 mp4-6
 mp4-7
 mp4-8
+
 cbuser@svcb-0011u1804:/tmp/mm$ ls -1 mp4-5
 160820_313_NYC_USAFlag19_1080p.mp4
 160929_044_London_BigBen2_1080p.mp4
@@ -50,6 +51,7 @@ a47a.mp4
 harbour.mp4
 img
 Milan_Cathedral_CCBY_NatureClip.mp4
+
 cbuser@svcb-0011u1804:/tmp/mm$ ls -1 mp4-5/img
 160820_313_NYC_USAFlag19_1080p.png
 160929_044_London_BigBen2_1080p.png
