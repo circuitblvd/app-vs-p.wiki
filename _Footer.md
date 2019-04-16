@@ -1,1 +1,1 @@
-<p>&copy; Circuit Blvd., Inc. All right reserved.<p>
+<p>&copy; Circuit Blvd., Inc. All right reserved.</p>
