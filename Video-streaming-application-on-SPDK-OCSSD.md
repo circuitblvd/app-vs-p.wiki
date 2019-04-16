@@ -1,4 +1,3 @@
-# Video streaming application on SPDK OCSSD
 ## Running applications on SPDK OCSSD
 <p align="justify">
 We describe how applications run on SPDK OCSSD by typically partitioning the single physical SSD device. Video streaming is a fitting application since it requires relatively high bandwidth and low latencies for each stream. As the capacity of modern SSDs is increasing rapidly, it makes a lot of sense to partition the SSDs by OCSSD framework to guarantee QoS for the individual I/O streams.
