@@ -83,7 +83,8 @@ When the containers are launched, one can check the Docker image logs using the 
 
 ```bash
 cbuser@pm111:~/github/app-vs-p$ docker ps
-CONTAINER ID   IMAGE      COMMAND CREATED             STATUS   PORTS           NAMES                                                             d0e3c0cea08a   app-vs-p   "./run" About an hour ago   Up       About an hour   compassionate_einstein
+CONTAINER ID   IMAGE      COMMAND CREATED             STATUS   PORTS           NAMES
+d0e3c0cea08a   app-vs-p   "./run" About an hour ago   Up       About an hour   compassionate_einstein
 b9fa4b131f13   app-vs-p   "./run" About an hour ago   Up       About an hour   gallant_easley
 e645f163adfc   app-vs-p   "./run" About an hour ago   Up       About an hour   epic_wing
 e9de8cc9cddb   app-vs-p   "./run" About an hour ago   Up       About an hour   cranky_wiles                                                                                                                    
@@ -117,7 +118,7 @@ Done!
 
 ## Under the hood of our video server
 <p align="justify">
-Our video streaming server is based on <a href=https://www.nginx.com/resources/wiki/">nginx</a> web server and RTMP streaming <a href="https://github.com/sergey-dryabzhinsky/nginx-rtmp-module.git">module</a>. We also implement HTML5 video player to be served off the nginx web server. The video player is based on <a href="https://videojs.com/getting-started/">video.js</a> javascript framework.<br/><br/>
+Our video streaming server is based on <a href="https://www.nginx.com/resources/wiki/">nginx</a> web server and RTMP streaming <a href="https://github.com/sergey-dryabzhinsky/nginx-rtmp-module.git">module</a>. We also implement HTML5 video player to be served off the nginx web server. The video player is based on <a href="https://videojs.com/getting-started/">video.js</a> javascript framework.<br/><br/>
 Your downloaded app-vs-p/Dockerfile shows that the image is based on ubuntu:18.10 base image. All the required tools such as nvme-cli are installed before nginx, nginx-rtmp-module, and video.js components are installed. Docker image's local file system directories are created and required files are copied onto them. The nginx.conf file configures which file types are served off which web ports. We give 8080 and 1935 as basic HTML and RTMP service ports. But the run script of each Docker image changes these values based on their given $IDX value. The index.html file is the front of the web player which references necessary CSS files and video.js files.<br/><br/>
 Regarding video.js framework, we particularly use videojs-playlist-ui as shown in the screenshot above. It provides main video player with player controls such as volume, and play/pause. It also presents playlist vertically with selectable thumbnails and playback duration and video titles.<br/><br/>
 Using NVMe-oF TCP protocol, the app-vs-p/run script first discovers and connects to the given ftl_bdev which is specified by Docker parameters TP, TIP, TPORT, TNQN, and SN. Then the ext4 file system is made on the connected /dev/nvme?n1 kernel block device. By correctly using source video directory under /tmp/mm/mp4-$IDX, all the video files and thumbnails are copied onto the file system. Finally, nginx directory and files are tweaked to serve the particular Docker image. Our github repo includes app-vs-p/logs directory where log files from this run script can be found.
