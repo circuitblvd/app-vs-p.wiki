@@ -131,14 +131,12 @@ Using NVMe-oF TCP protocol, the app-vs-p/run script first discovers and connects
 </p>
 
 ## Software versions
-<p align="justify">
 * Linux OS: Ubuntu 18.10 Desktop for the physical machine, the qemu virtual machine, and the Docker containers<br/>
 * Linux kernel: 5.0.5 version<br/>
 * SPDK: v19.01-642-g130a5f772 (/w two cherry picks)<br/>
 * nginx: 1.12.2<br/>
 * nginx-rtmp-module: v1.1.7.10-97-ga5ac72c<br/>
 * video.js: 7.4.1, videojs-playlist: 4.3.1, videojs-playlist-ui: 3.5.2, videojs-mux: 2.5.0<br/>
-</p>
 
 ## Questions?
 Contact info@circuitblvd.com for additional information.
