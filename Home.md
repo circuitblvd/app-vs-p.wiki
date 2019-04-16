@@ -83,22 +83,24 @@ When the containers are launched, one can check the Docker image logs using the 
 
 ```bash
 cbuser@pm111:~/github/app-vs-p$ docker ps
-CONTAINER ID IMAGE    COMMAND CREATED           STATUS PORTS         NAMES                                                             d0e3c0cea08a app-vs-p "./run" About an hour ago Up     About an hour compassionate_einstein                                            b9fa4b131f13 app-vs-p "./run" About an hour ago Up     About an hour gallant_easley                                                   e645f163adfc app-vs-p "./run" About an hour ago Up     About an hour epic_wing                                                      
-e9de8cc9cddb app-vs-p "./run" About an hour ago Up     About an hour cranky_wiles                                                                                                                              
+CONTAINER ID   IMAGE      COMMAND CREATED             STATUS   PORTS           NAMES                                                             d0e3c0cea08a   app-vs-p   "./run" About an hour ago   Up       About an hour   compassionate_einstein                                            b9fa4b131f13   app-vs-p   "./run" About an hour ago   Up       About an hour   gallant_easley                                                   e645f163adfc   app-vs-p   "./run" About an hour ago   Up       About an hour   epic_wing                                                      
+e9de8cc9cddb   app-vs-p   "./run" About an hour ago   Up       About an hour   cranky_wiles                                                                                                                              
                                                  
 cbuser@pm111:~/github/app-vs-p$ docker logs e9de8cc9cddb 
 ****************NVMe-oF discover and connect***************
 nvme discover -t tcp -a 10.12.90.142 -s 4420                                                                          
                                                       
 Discovery Log Number of Records 4, Generation counter 9      
-=====Discovery Log Entry 0======                                    trtype:  unrecognized                                 
+=====Discovery Log Entry 0======
+trtype:  unrecognized                                 
 adrfam:  ipv4                                                      
 subtype: nvme subsystem 
 treq:    not specified 
 portid:  0          
 trsvcid: 4420  
 subnqn:  nqn.2016-06.io.spdk:cnode01 
-traddr:  10.12.90.142                                                   ...(truncated)... 
+traddr:  10.12.90.142
+...(truncated)... 
 ****************Making html dirs and files**************** 
 Done! 
  
