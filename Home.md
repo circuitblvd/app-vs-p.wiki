@@ -122,21 +122,20 @@ Using NVMe-oF TCP protocol, the app-vs-p/run script first discovers and connects
 </p>
 
 ## Assumptions and limitations
-<p align="justify">
-* NVMe-oF TCP connections are not cleaned up automatically on Docker exits. You need to disconnect the connections manually with nvme-cli commands.<br/>
-* The video files in the example are mostly downloaded from here. They seem to be freely used but you would want to double check for commercial use. Video directory and file names should be matched with app-vs-p Docker codes.<br/>
-* Only HTML5 streaming compatible mp4 format video files are supported.<br/>
-* Some video.js code versions are not the latest and some of them don't seem to be supported anymore. However, the codes are working at the time of this writing.<br/>
-* We believe all the source codes including video.js are Apache license. But if one wants to use the source codes for commercial products, they should check the license issues themselves. CircuitBlvd., Inc. is not responsible for inappropriate 3rd party license usages.<br/>
-</p>
+* NVMe-oF TCP connections are not cleaned up automatically on Docker exits. You need to disconnect the connections manually with nvme-cli commands.
+* The video files in the example are mostly downloaded from here. They seem to be freely used but you would want to double check for commercial use. Video directory and file names should be matched with app-vs-p Docker codes.
+* Only HTML5 streaming compatible mp4 format video files are supported.
+* Some video.js code versions are not the latest and some of them don't seem to be supported anymore. However, the codes are working at the time of this writing.
+* We believe all the source codes including video.js are Apache license. But if one wants to use the source codes for commercial products, they should check the license issues themselves. CircuitBlvd., Inc. is not responsible for inappropriate 3rd party license usages.
+
 
 ## Software versions
-* Linux OS: Ubuntu 18.10 Desktop for the physical machine, the qemu virtual machine, and the Docker containers<br/>
-* Linux kernel: 5.0.5 version<br/>
-* SPDK: v19.01-642-g130a5f772 (/w two cherry picks)<br/>
-* nginx: 1.12.2<br/>
-* nginx-rtmp-module: v1.1.7.10-97-ga5ac72c<br/>
-* video.js: 7.4.1, videojs-playlist: 4.3.1, videojs-playlist-ui: 3.5.2, videojs-mux: 2.5.0<br/>
+* Linux OS: Ubuntu 18.10 Desktop for the physical machine, the qemu virtual machine, and the Docker containers
+* Linux kernel: 5.0.5 version
+* SPDK: v19.01-642-g130a5f772 (/w two cherry picks)
+* nginx: 1.12.2
+* nginx-rtmp-module: v1.1.7.10-97-ga5ac72c
+* video.js: 7.4.1, videojs-playlist: 4.3.1, videojs-playlist-ui: 3.5.2, videojs-mux: 2.5.0
 
 ## Questions?
 Contact info@circuitblvd.com for additional information.
