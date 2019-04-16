@@ -83,8 +83,10 @@ When the containers are launched, one can check the Docker image logs using the 
 
 ```bash
 cbuser@pm111:~/github/app-vs-p$ docker ps
-CONTAINER ID   IMAGE      COMMAND CREATED             STATUS   PORTS           NAMES                                                             d0e3c0cea08a   app-vs-p   "./run" About an hour ago   Up       About an hour   compassionate_einstein                                            b9fa4b131f13   app-vs-p   "./run" About an hour ago   Up       About an hour   gallant_easley                                                   e645f163adfc   app-vs-p   "./run" About an hour ago   Up       About an hour   epic_wing                                                      
-e9de8cc9cddb   app-vs-p   "./run" About an hour ago   Up       About an hour   cranky_wiles                                                                                                                              
+CONTAINER ID   IMAGE      COMMAND CREATED             STATUS   PORTS           NAMES                                                             d0e3c0cea08a   app-vs-p   "./run" About an hour ago   Up       About an hour   compassionate_einstein
+b9fa4b131f13   app-vs-p   "./run" About an hour ago   Up       About an hour   gallant_easley
+e645f163adfc   app-vs-p   "./run" About an hour ago   Up       About an hour   epic_wing
+e9de8cc9cddb   app-vs-p   "./run" About an hour ago   Up       About an hour   cranky_wiles                                                                                                                    
                                                  
 cbuser@pm111:~/github/app-vs-p$ docker logs e9de8cc9cddb 
 ****************NVMe-oF discover and connect***************
@@ -115,7 +117,7 @@ Done!
 
 ## Under the hood of our video server
 <p align="justify">
-Our video streaming server is based on nginx web server and RTMP streaming module. We also implement HTML5 video player to be served off the nginx web server. The video player is based on video.js javascript framework.<br/><br/>
+Our video streaming server is based on <a href=https://www.nginx.com/resources/wiki/">nginx</a> web server and RTMP streaming <a href="https://github.com/sergey-dryabzhinsky/nginx-rtmp-module.git">module</a>. We also implement HTML5 video player to be served off the nginx web server. The video player is based on <a href="https://videojs.com/getting-started/">video.js</a> javascript framework.<br/><br/>
 Your downloaded app-vs-p/Dockerfile shows that the image is based on ubuntu:18.10 base image. All the required tools such as nvme-cli are installed before nginx, nginx-rtmp-module, and video.js components are installed. Docker image's local file system directories are created and required files are copied onto them. The nginx.conf file configures which file types are served off which web ports. We give 8080 and 1935 as basic HTML and RTMP service ports. But the run script of each Docker image changes these values based on their given $IDX value. The index.html file is the front of the web player which references necessary CSS files and video.js files.<br/><br/>
 Regarding video.js framework, we particularly use videojs-playlist-ui as shown in the screenshot above. It provides main video player with player controls such as volume, and play/pause. It also presents playlist vertically with selectable thumbnails and playback duration and video titles.<br/><br/>
 Using NVMe-oF TCP protocol, the app-vs-p/run script first discovers and connects to the given ftl_bdev which is specified by Docker parameters TP, TIP, TPORT, TNQN, and SN. Then the ext4 file system is made on the connected /dev/nvme?n1 kernel block device. By correctly using source video directory under /tmp/mm/mp4-$IDX, all the video files and thumbnails are copied onto the file system. Finally, nginx directory and files are tweaked to serve the particular Docker image. Our github repo includes app-vs-p/logs directory where log files from this run script can be found.
@@ -123,7 +125,7 @@ Using NVMe-oF TCP protocol, the app-vs-p/run script first discovers and connects
 
 ## Assumptions and limitations
 * NVMe-oF TCP connections are not cleaned up automatically on Docker exits. You need to disconnect the connections manually with nvme-cli commands.
-* The video files in the example are mostly downloaded from here. They seem to be freely used but you would want to double check for commercial use. Video directory and file names should be matched with app-vs-p Docker codes.
+* The video files in the example are mostly downloaded from <a href="https://pixabay.com/videos/">here</a>. They seem to be freely used but you would want to double check for commercial use. Video directory and file names should be matched with app-vs-p Docker codes.
 * Only HTML5 streaming compatible mp4 format video files are supported.
 * Some video.js code versions are not the latest and some of them don't seem to be supported anymore. However, the codes are working at the time of this writing.
 * We believe all the source codes including video.js are Apache license. But if one wants to use the source codes for commercial products, they should check the license issues themselves. CircuitBlvd., Inc. is not responsible for inappropriate 3rd party license usages.
